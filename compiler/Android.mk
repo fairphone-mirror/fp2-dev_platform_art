@@ -14,6 +14,8 @@
 # limitations under the License.
 #
 
+#
+
 LOCAL_PATH := $(call my-dir)
 
 include art/build/Android.common_build.mk
@@ -293,10 +295,14 @@ ifeq ($(ART_BUILD_DEBUG),true)
   $(eval $(call build-libart-compiler,host,debug))
 endif
 ifeq ($(ART_BUILD_TARGET_NDEBUG),true)
+ifneq ($(FP2_USE_PREBUILT_LIBART_COMPILTER),true)
   $(eval $(call build-libart-compiler,target,ndebug))
 endif
+endif
 ifeq ($(ART_BUILD_TARGET_DEBUG),true)
+ifneq ($(FP2_USE_PREBUILT_LIBART_COMPILTER),true)
   $(eval $(call build-libart-compiler,target,debug))
+endif
 endif
 
 # Rule to build /system/lib/libcompiler_rt.a

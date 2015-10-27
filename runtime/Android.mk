@@ -522,10 +522,14 @@ endif
 
 ifeq ($(ART_BUILD_TARGET_NDEBUG),true)
 #  $(error $(call build-libart,target,ndebug))
+ifneq ($(FP2_USE_PREBUILT_LIBART),true)
   $(eval $(call build-libart,target,ndebug))
 endif
+endif
 ifeq ($(ART_BUILD_TARGET_DEBUG),true)
+ifneq ($(FP2_USE_PREBUILT_LIBART),true)
   $(eval $(call build-libart,target,debug))
+endif
 endif
 
 # Clear locally defined variables.
